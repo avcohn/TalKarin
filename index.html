@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prague Winter Escape</title>
+<meta name="claude:search" content="Personal Hebrew travel concierge app for a four-day winter couple's trip to Prague in January 2027. Shows a countdown, day-by-day plan with checkboxes and notes, hotel card, schematic city map with day filters, shopping and restaurant guides, Bolt and Google Maps shortcuts, currency converter, packing list and expense log. Deep navy, cream and gold luxury travel style, like a private concierge app or itinerary planner.">
+<meta name="theme-color" content="#0e1a33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e8,#0b1428);--card:light-dark(#fffdf8,#13203d);--ink:light-dark(#14203a,#efe7d6);--mut:light-dark(#5e6578,#a9b0c2);--line:light-dark(#e6dcc8,#26375c);--navy:#0e1a33;--gold:light-dark(#9c7a3c,#d2b06e);--gold2:#d9bb7c;--bolt:#2fbd6f;--d1:#c39645;--d2:#3f6fc0;--d3:#b2486e;--d4:#3c8a78;--sh:0 10px 30px -14px light-dark(rgba(20,32,58,.35),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif;line-height:1.1;margin:0}
+.en{font-family:"Cormorant Garamond",serif;direction:ltr;unicode-bidi:isolate}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(14px);color:#f3ead7;padding-top:env(safe-area-inset-top)}
+.top .bar{display:flex;align-items:center;gap:10px;height:56px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:clamp(16px,4.4vw,21px);overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em;white-space:nowrap;direction:ltr;flex:1}
+.brand b{color:var(--gold2);font-weight:600}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;display:grid;place-items:center;cursor:pointer;color:inherit}
+.ib svg{width:20px;height:20px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 18px 10px;max-width:1180px;margin:0 auto}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;color:#d9d2c2;min-height:40px;display:flex;align-items:center}
+nav.tabs a[aria-current]{background:var(--gold2);color:var(--navy);font-weight:500}
+</style>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand">PRAGUE <b>WINTER</b> ESCAPE</div>
+    <button class="ib" id="themeBtn" aria-label="מצב יום / לילה"></button>
+    <a class="ib" id="shareBtn" aria-label="שיתוף בוואטסאפ" target="_blank" rel="noopener"></a>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="ניווט ראשי">
+    <a href="#home">הבית</a><a href="#plan">תוכנית הטיול</a><a href="#hotel">המלון שלנו</a><a href="#map">מפת פראג</a><a href="#shop">שופינג</a><a href="#taste">אוכל ובילויים</a><a href="#transport">תחבורה</a><a href="#info">מידע שימושי</a>
+  </nav>
+</header>
+
+<style>
+.view{display:none}
+.view.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{position:relative;min-height:min(92svh,820px);display:flex;align-items:flex-end;color:#f6efe0;background:#0e1a33 url(img/hero.webp) center 40%/cover;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,16,32,.15) 0%,rgba(9,16,32,.35) 40%,rgba(9,16,32,.92) 100%)}
+.hero .wrap{width:100%;padding-bottom:96px}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(42px,9vw,92px);letter-spacing:.04em;line-height:.95;direction:ltr;text-align:right}
+.hero .names{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,4.4vw,38px);color:var(--gold2);letter-spacing:.12em;margin-top:12px;direction:ltr;text-align:right}
+.hero .names i{font-weight:500}
+.hero .date{direction:ltr;text-align:right;letter-spacing:.3em;font-size:14px;opacity:.85;margin-top:6px}
+.hero p.sub{font-family:"Frank Ruhl Libre",serif;font-size:clamp(18px,2.6vw,23px);max-width:34ch;margin:18px 0 22px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px}
+.cd div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:16px;padding:12px 6px;text-align:center}
+.cd b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(30px,6vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;opacity:.8}
+.nowcard{max-width:520px;background:rgba(255,255,255,.12);border:1px solid rgba(217,187,124,.5);border-radius:18px;padding:16px 18px;backdrop-filter:blur(8px)}
+.nowcard b{font-family:"Frank Ruhl Libre",serif;font-size:24px;color:var(--gold2)}
+.herobtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;font-size:15px;font-weight:500;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.gold{background:var(--gold2);border-color:var(--gold2);color:var(--navy)}
+.btn.glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.btn.bolt{background:var(--bolt);border-color:var(--bolt);color:#fff}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+.credit{position:absolute;bottom:8px;left:12px;font-size:11px;opacity:.6;direction:ltr}
+</style>
+<main>
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <h1>PRAGUE<br>WINTER ESCAPE</h1>
+      <div class="names">YAACOBI <i>&amp;</i> TAL</div>
+      <div class="date">21–24 JANUARY 2027</div>
+      <p class="sub">ארבעה ימים של קסם אירופאי, שופינג, קולינריה וחוויות בלתי נשכחות.</p>
+      <div id="clockBox"></div>
+      <div class="herobtns">
+        <button class="btn gold" id="todayBtn"></button>
+        <a class="btn glass" href="#plan">לתוכנית המלאה</a>
+      </div>
+    </div>
+    <span class="credit">Photo: Lucas Garron / Wikimedia Commons</span>
+  </div>
+
+  <style>
+  .sec{padding:44px 0}
+  .sec h2{font-size:clamp(30px,4.4vw,44px)}
+  .lead{color:var(--mut);margin:8px 0 22px;max-width:62ch}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh)}
+  .panel h3{font-size:22px;margin-bottom:8px}
+  .kpi{display:flex;align-items:center;gap:18px}
+  .ring{width:96px;height:96px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0)}
+  .ring b{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:28px}
+  .dayrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+  .dayrow div{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+  .dayrow i{display:block;height:100%}
+  .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .acts .btn{justify-content:center}
+  </style>
+  <div class="wrap sec">
+    <div class="grid">
+      <div class="panel">
+        <h3>התקדמות החופשה</h3>
+        <div class="kpi"><div class="ring" id="ring" style="--p:0"><b id="ringTxt">0%</b></div><div><div id="progTxt" style="color:var(--mut)"></div><div class="dayrow" id="dayBars"></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>פעולות מהירות</h3>
+        <div class="acts">
+          <button class="btn" id="favBtn"></button>
+          <button class="btn" id="homeBtn"></button>
+          <button class="btn" id="copyPlanBtn"></button>
+          <a class="btn" id="waBtn2" target="_blank" rel="noopener"></a>
+        </div>
+        <p style="font-size:13px;color:var(--mut);margin:12px 0 0">הסימונים, ההערות והרשימות נשמרים בדפדפן של המכשיר הזה בלבד. הם לא מסתנכרנים בין הטלפון של יעקבי לטלפון של טל.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.phead{padding:36px 0 10px}
+.phead small{color:var(--gold);font-weight:500}
+.days{display:grid;gap:18px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--sh)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr);cursor:pointer;border:0;background:none;padding:0;text-align:right;width:100%}
+.dimg{height:190px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:18px;color:#fff;isolation:isolate}
+.dimg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 20%,rgba(9,16,32,.85))}
+.dimg .en{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:.05em;line-height:1}
+.dimg .tag{position:absolute;top:14px;right:14px;background:var(--dc);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.dmeta{display:flex;align-items:center;gap:12px;padding:14px 18px}
+.dmeta p{margin:0;flex:1;color:var(--mut)}
+.dmeta .pct{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--dc)}
+.chev{transition:transform .3s;width:22px;height:22px}
+.day.open .chev{transform:rotate(180deg)}
+.dbody{display:none;padding:0 18px 18px}
+.day.open .dbody{display:block;animation:fade .35s}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.items li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ck{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--dc);background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;margin-top:1px}
+.ck svg{width:16px;height:16px;opacity:0}
+li.done .ck{background:var(--dc)}li.done .ck svg{opacity:1}
+li.done .it{text-decoration:line-through;color:var(--mut)}
+.it{flex:1}
+.it .plink{display:inline-flex;margin-top:6px;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;background:transparent;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.chip svg{width:15px;height:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.warn{background:color-mix(in srgb,var(--gold2) 22%,var(--card));border-radius:14px;padding:10px 14px;margin:6px 0;font-size:15px}
+.note{width:100%;min-height:84px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:10px 12px;margin-top:12px;resize:vertical}
+.drow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+</style>
+<section class="view" id="v-plan">
+  <div class="wrap phead"><small class="en" style="font-size:18px">YOUR JOURNEY</small><h2 style="font-size:clamp(30px,4.4vw,44px)">תוכנית הטיול</h2><p class="lead">בלי שעות קבועות — רק סדר מומלץ. השעה היחידה הקבועה היא הנחיתה ביום חמישי ב-10:00. סמנו כל תחנה שעשיתם והוסיפו הערות לכל יום.</p></div>
+  <div class="wrap days" id="days"></div>
+</section>
+
+<style>
+.hhero{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#0e1a33 0%,#1d3260 60%,#2c4579 100%);color:#f4ecdc;padding:34px 24px;margin-top:26px;isolation:isolate}
+.hhero::after{content:"";position:absolute;inset:auto -60px -80px auto;width:280px;height:280px;border-radius:50%;border:1px solid rgba(217,187,124,.35);z-index:-1}
+.hhero h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(34px,6vw,58px);direction:ltr;text-align:right}
+.hhero .stay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;max-width:560px}
+.hhero .stay div{border:1px solid rgba(217,187,124,.45);border-radius:16px;padding:10px 12px}
+.hhero .stay b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold2)}
+.hgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-top:18px}
+.hgrid .btn{justify-content:flex-start}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.facts li:last-child{border:0}
+.facts b{min-width:7.5em;color:var(--gold)}
+</style>
+<section class="view" id="v-hotel">
+  <div class="wrap">
+    <div class="hhero">
+      <small class="en" style="font-size:18px;color:var(--gold2)">OUR HOME IN PRAGUE</small>
+      <h2>Grandior Hotel Prague</h2>
+      <p style="margin:8px 0 0;opacity:.85" class="en" dir="ltr">Na Poříčí 1052/42, 110 00 Prague 1, Czech Republic</p>
+      <div class="stay"><div><span>צ'ק אין</span><b>21.01.27</b></div><div><span>צ'ק אאוט</span><b>24.01.27</b></div><div><span>לילות</span><b>3</b></div></div>
+    </div>
+    <div class="hgrid" id="hotelBtns"></div>
+    <div class="grid" style="margin-top:22px">
+      <div class="panel"><h3>המיקום</h3>
+        <ul class="facts">
+          <li><b>Palladium</b><span>כ-5 דק' הליכה (0.4 ק"מ)</span></li>
+          <li><b>מגדל האבקה</b><span>כ-8 דק' הליכה</span></li>
+          <li><b>כיכר ואצלב</b><span>כ-13 דק' הליכה</span></li>
+          <li><b>העיר העתיקה</b><span>כ-14 דק' הליכה (1.2 ק"מ)</span></li>
+          <li><b>מטרו Florenc</b><span>קווים B ו-C, כ-5 דק' הליכה</span></li>
+          <li><b>שדה התעופה</b><span>כ-15 ק"מ</span></li>
+        </ul>
+        <p style="font-size:13px;color:var(--mut)">זמני הליכה לפי Hotels.com ו-Cvent; בפועל תלוי במסלול.</p>
+      </div>
+      <div class="panel"><h3>מה יש במלון</h3>
+        <ul class="facts">
+          <li><b>ארוחת בוקר</b><span>בופה במסעדת Grandior</span></li>
+          <li><b>ספא וכושר</b><span>סאונה וחדר כושר 24 שעות</span></li>
+          <li><b>שעות</b><span>צ'ק אין מ-15:00 · צ'ק אאוט עד 11:00</span></li>
+          <li><b>טלפון</b><span dir="ltr">+420 226 295 111</span></li>
+          <li><b>מייל</b><span dir="ltr">reservation@hotel-grandior.cz</span></li>
+        </ul>
+        <p style="font-size:13px;color:var(--mut)">שעות צ'ק אין/אאוט לפי Expedia. נחיתה ב-10:00 — שווה לבקש מראש שמירת מזוודות או צ'ק אין מוקדם.</p>
+      </div>
+      <div class="panel"><h3>גלריית המלון</h3>
+        <p style="color:var(--mut)">לא שילבתי כאן תמונות של המלון: לא מצאתי תמונות של החדרים, הלובי וארוחת הבוקר ברישיון שמאפשר שימוש חוזר. הגלריה הרשמית מעודכנת ונמצאת באתר המלון.</p>
+        <a class="btn gold" href="https://www.hotel-grandior.cz" target="_blank" rel="noopener">לגלריה באתר הרשמי</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--sh);margin-top:14px}
+.mapbox svg{display:block;width:100%;height:auto;direction:ltr}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mk{cursor:pointer}
+.mk:hover circle,.mk:focus circle{stroke-width:4}
+.mlab{font-weight:600;font-family:Heebo,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.mapnote{padding:10px 16px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:10px}
+</style>
+<section class="view" id="v-map">
+  <div class="wrap phead"><small class="en" style="font-size:18px">THE CITY MAP</small><h2 style="font-size:clamp(30px,4.4vw,44px)">מפת פראג</h2><p class="lead">כל המקומות בטיול, בצבע לפי יום. לחצו על נקודה לפרטים וניווט. המפה סכמטית — לניווט בפועל הכפתורים פותחים את Google Maps.</p>
+    <div class="filters" id="mapViews"></div>
+    <div class="filters" id="mapFilters"></div>
+    <div class="mapbox"><svg id="map" role="img" aria-label="מפה סכמטית של פראג"></svg><div class="mapnote" id="mapNote"></div></div>
+    <div class="legend" id="legend"></div>
+    <div class="panel" style="margin-top:18px"><h3>מסלול ההליכה של יום שישי</h3>
+      <p style="color:var(--mut);margin-top:0">מתחנת החשמלית Pražský hrad בראש הגבעה, דרך המצודה וקתדרלת סנט ויטוס, בירידה במאלה סטרנה, על גשר קארל, לרובע היהודי ולכיכר העיר העתיקה. כל הדרך בירידה או במישור.</p>
+      <div class="drow" id="friRoute"></div>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:0">Google Maps מגביל מספר עצירות בקישור (בנייד בדרך כלל עד 3). לכן המסלול מחולק לשני קטעים.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:right;padding:0;border-width:1px}
+.pc:hover{transform:translateY(-3px)}
+.pimg{height:170px;background-size:cover;background-position:center;position:relative}
+.pimg.art{display:grid;place-items:center;color:rgba(255,255,255,.9)}
+.pimg.art svg{width:54px;height:54px;stroke-width:1.2}
+.pimg .fav{position:absolute;top:10px;left:10px;width:40px;height:40px;border-radius:50%;background:rgba(9,16,32,.55);display:grid;place-items:center;color:#fff}
+.pimg .fav svg{width:19px;height:19px}
+.pimg .fav.on svg{fill:#e5677f;stroke:#e5677f}
+.pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pbody h3{font-size:21px}
+.pbody .en{font-size:18px;color:var(--gold);text-align:right}
+.pbody p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.meta{font-size:14px;display:flex;gap:6px;align-items:flex-start;margin-top:6px}
+.meta svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--gold)}
+.vis{font-size:12px;color:#fff;background:var(--d4);border-radius:999px;padding:2px 10px;align-self:flex-start}
+</style>
+<section class="view" id="v-shop">
+  <div class="wrap phead"><small class="en" style="font-size:18px">SHOPPING IN PRAGUE</small><h2 style="font-size:clamp(30px,4.4vw,44px)">שופינג</h2><p class="lead">מהקניון שליד המלון, דרך השדרות של המרכז ועד האאוטלט הגדול בצ'כיה. לחצו על כרטיס לפרטים מלאים.</p></div>
+  <div class="wrap cards" id="shopCards"></div>
+  <div class="wrap" style="margin-top:22px">
+    <div class="grid">
+      <div class="panel"><h3>Tax Free — החזר מע"מ</h3>
+        <ul class="facts">
+          <li><b>מי זכאי</b><span>תושבי מדינות מחוץ לאיחוד האירופי (דרכון ישראלי)</span></li>
+          <li><b>מינימום</b><span>2,001 CZK אצל אותו סוחר באותו יום</span></li>
+          <li><b>מע"מ</b><span>21% (שיעור רגיל)</span></li>
+          <li><b>איך</b><span>מבקשים טופס Tax Free בקופה, מחתימים במכס בשדה לפני הצ'ק אין, עם הפריטים שלא נעשה בהם שימוש</span></li>
+        </ul>
+        <p style="font-size:13px;color:var(--mut)">לא כל חנות משתתפת — חפשו שלט Tax Free. ההחזר בפועל נמוך מ-21% בגלל עמלות החברה המפעילה.</p>
+      </div>
+      <div class="panel"><h3>רשימת הקניות שלנו</h3>
+        <form class="addrow" id="shopForm"><input id="shopIn" placeholder="מה רוצים לקנות?" autocomplete="off"><button class="btn gold sm" aria-label="הוספה">הוספה</button></form>
+        <ul class="list" id="shopList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.addrow{display:flex;gap:8px;margin:6px 0 10px}
+.addrow input,.addrow select{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
+.addrow select{flex:0 0 auto}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.list li span{flex:1;overflow-wrap:anywhere}
+.list li.done span{text-decoration:line-through;color:var(--mut)}
+.list .ck{--dc:var(--gold)}
+.list .x{width:40px;height:40px;border:0;background:none;cursor:pointer;color:var(--mut);display:grid;place-items:center}
+.list .x svg{width:18px;height:18px}
+.empty{color:var(--mut);font-size:14px;padding:8px 0}
+</style>
+<section class="view" id="v-taste">
+  <div class="wrap phead"><small class="en" style="font-size:18px">TASTE &amp; EXPERIENCE PRAGUE</small><h2 style="font-size:clamp(30px,4.4vw,44px)">אוכל ובילויים</h2><p class="lead">המלצות אופציונליות — לא חלק מחייב מהתוכנית. כל המקומות פעילים לפי מקורות רשמיים מדצמבר 2026. מומלץ להזמין מקום לארוחות ערב.</p>
+    <div class="filters" id="tasteFilters"></div>
+  </div>
+  <div class="wrap cards" id="tasteCards" style="margin-top:16px"></div>
+</section>
+
+<style>
+.route{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.route .rt{flex:1 1 200px;font-weight:500}
+.route .rt small{display:block;font-weight:400;color:var(--mut)}
+</style>
+<section class="view" id="v-transport">
+  <div class="wrap phead"><small class="en" style="font-size:18px">GETTING AROUND</small><h2 style="font-size:clamp(30px,4.4vw,44px)">תחבורה</h2><p class="lead">קיצורי דרך לנסיעות, וכל מה שצריך על חשמליות ומטרו.</p></div>
+  <div class="wrap">
+    <div class="panel"><h3>הזמנת Bolt — קיצורי דרך</h3>
+      <p style="color:var(--mut);margin-top:0">ל-Bolt אין קישור רשמי שפותח את האפליקציה עם יעד מוגדר מראש. לכן "הזמנת Bolt" מעתיק את כתובת היעד ופותח את Bolt — מדביקים בשדה היעד. הכפתור השני מציג את המסלול ברכב ב-Google Maps.</p>
+      <div id="boltRoutes"></div>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <div class="panel"><h3>משדה התעופה לעיר</h3>
+        <ul class="facts">
+          <li><b>Bolt / מונית</b><span>הכי נוח עם מזוודות, כ-40 דק' למלון</span></li>
+          <li><b>טרוליבוס 59</b><span>לתחנת Nádraží Veleslavín, ומשם מטרו A. כרטיס PID רגיל של 90 דקות: 50 CZK</span></li>
+          <li><b>Airport Express (AE)</b><span>ישיר לתחנה המרכזית Hlavní nádraží, 100 CZK. כרטיס PID לא תקף בקו הזה</span></li>
+          <li><b>מזוודות</b><span>עד 25×45×70 ס"מ נוסעות חינם בתחבורה הציבורית</span></li>
+        </ul>
+      </div>
+      <div class="panel"><h3>חשמליות ומטרו</h3>
+        <ul class="facts">
+          <li><b>ליד המלון</b><span>מטרו Florenc (B, C) · Náměstí Republiky (B)</span></li>
+          <li><b>למצודה</b><span>חשמלית 22 לתחנת Pražský hrad (חזרה לפעול ביולי 2026 אחרי שיפוץ)</span></li>
+          <li><b>ל-LEVELS</b><span>מטרו B לתחנת Národní třída</span></li>
+          <li><b>לאאוטלט</b><span>מטרו A עד Depo Hostivař, ומשם אוטובוס ל-Fashion Arena</span></li>
+          <li><b>לצ'ודוב</b><span>מטרו C לתחנת Chodov</span></li>
+          <li><b>כרטיסים</b><span>באפליקציה, במכונות, ובמסופים ללא מגע בתוך החשמליות והאוטובוסים</span></li>
+        </ul>
+        <div class="drow">
+          <a class="btn sm gold" href="https://pid.cz/en/travel-information/pid-mobile-app/" target="_blank" rel="noopener">אפליקציית PID Lítačka</a>
+          <a class="btn sm" href="https://apps.apple.com/app/id983071129" target="_blank" rel="noopener">App Store</a>
+          <a class="btn sm" href="https://play.google.com/store/apps/details?id=cz.dpp.praguepublictransport" target="_blank" rel="noopener">Google Play</a>
+        </div>
+        <p style="font-size:13px;color:var(--mut)">שיבושים ועבודות בזמן אמת: באפליקציה ובאתר <a href="https://pid.cz/en/" target="_blank" rel="noopener">pid.cz</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.wx div{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
+.wx b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold)}
+.fx{display:grid;gap:10px}
+.fx label{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:6px 12px;border:1px solid var(--line)}
+.fx label span{width:3.4em;font-weight:700;direction:ltr}
+.fx input{flex:1;border:0;background:transparent;min-height:42px;font-size:20px;direction:ltr;text-align:left}
+.rates{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px;align-items:center}
+.rates input{width:86px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:4px 8px;direction:ltr}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding-top:10px}
+.sos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sos a{display:flex;flex-direction:column;background:var(--bg);border-radius:14px;padding:10px 12px;text-decoration:none}
+.sos b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold);line-height:1}
+</style>
+<section class="view" id="v-info">
+  <div class="wrap phead"><small class="en" style="font-size:18px">GOOD TO KNOW</small><h2 style="font-size:clamp(30px,4.4vw,44px)">מידע שימושי</h2></div>
+  <div class="wrap grid">
+    <div class="panel"><h3>מזג האוויר בינואר</h3>
+      <div class="wx"><div><b dir="ltr">1°…2°</b>ממוצע יום</div><div><b dir="ltr">−5°…−3°</b>ממוצע לילה</div><div><b>~12</b>ימים עם שלג בחודש</div></div>
+      <p style="margin:0 0 8px">אלה ממוצעים עונתיים בלבד, לא תחזית. ינואר הוא החודש הקר בשנה, עם 2–3 שעות שמש ביום. תחזית אמיתית לתאריכי הטיול תתפרסם בערך 10 ימים לפני.</p>
+      <div class="drow"><a class="btn sm" href="https://www.chmi.cz/" target="_blank" rel="noopener">השירות המטאורולוגי הצ'כי</a><a class="btn sm" href="https://www.google.com/search?q=Prague+weather+forecast" target="_blank" rel="noopener">תחזית לפראג</a></div>
+      <h3 style="font-size:18px;margin-top:16px">מה ללבוש</h3>
+      <p style="margin:4px 0 0;color:var(--mut)">שכבות: תרמי, סוודר ומעיל אטום לרוח. כובע, צעיף וכפפות שעובדות עם מסך מגע. נעליים אטומות למים עם סוליה שאוחזת — מרצפות האבן בעיר העתיקה וב-Malá Strana חלקלקות בכפור.</p>
+    </div>
+    <div class="panel"><h3>מחשבון מטבע</h3>
+      <div class="fx">
+        <label><span>CZK</span><input id="fxCZK" inputmode="decimal" aria-label="קורונה צ'כית"></label>
+        <label><span>ILS ₪</span><input id="fxILS" inputmode="decimal" aria-label="שקל"></label>
+        <label><span>EUR €</span><input id="fxEUR" inputmode="decimal" aria-label="אירו"></label>
+      </div>
+      <div class="rates">שער: 1 € = <input id="rEUR" inputmode="decimal" aria-label="שער אירו"> CZK · 1 ₪ = <input id="rILS" inputmode="decimal" aria-label="שער שקל"> CZK</div>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:0" id="rateSrc"></p>
+    </div>
+    <div class="panel"><h3>פנקס הוצאות</h3>
+      <form class="addrow" id="expForm" style="flex-wrap:wrap"><input id="expD" placeholder="על מה?" autocomplete="off" style="flex:1 1 140px"><input id="expA" inputmode="decimal" placeholder="סכום" style="flex:0 1 100px;direction:ltr"><select id="expC" aria-label="מטבע"><option>CZK</option><option>EUR</option><option>ILS</option></select><button class="btn gold sm">הוספה</button></form>
+      <ul class="list" id="expList"></ul>
+      <div class="tot"><span>סה"כ</span><span id="expTot" dir="ltr"></span></div>
+    </div>
+    <div class="panel"><h3>רשימת ציוד לאריזה</h3>
+      <form class="addrow" id="packForm"><input id="packIn" placeholder="להוסיף פריט" autocomplete="off"><button class="btn gold sm">הוספה</button></form>
+      <ul class="list" id="packList"></ul>
+    </div>
+    <div class="panel"><h3>מספרי חירום</h3>
+      <div class="sos">
+        <a href="tel:112"><b>112</b>חירום אירופי (גם באנגלית)</a>
+        <a href="tel:155"><b>155</b>אמבולנס</a>
+        <a href="tel:158"><b>158</b>משטרה</a>
+        <a href="tel:150"><b>150</b>כבאות</a>
+      </div>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:0">אם החיוג מהקישור לא עובד — חייגו ידנית.</p>
+    </div>
+    <div class="panel"><h3>שדה התעופה</h3>
+      <p style="margin-top:0">Václav Havel Airport Prague (PRG), כ-15 ק"מ מהמלון. תחנות האוטובוסים לעיר נמצאות ממש מול הטרמינלים. ביום ראשון: Tax Free מחתימים במכס <b>לפני</b> מסירת המזוודות.</p>
+      <div class="drow"><a class="btn sm gold" href="https://www.prg.aero/en" target="_blank" rel="noopener">אתר שדה התעופה</a><button class="btn sm" data-place="airport">ניווט ופרטים</button></div>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:0">פרטי הטיסות לא הוזנו לאתר — את שעת הטיסה חזרה בדקו באישור ההזמנה.</p>
+    </div>
+    <div class="panel"><h3>קישורים שימושיים</h3>
+      <div class="drow">
+        <a class="btn sm" href="https://prague.eu/en/" target="_blank" rel="noopener">Prague City Tourism</a>
+        <a class="btn sm" href="https://www.hrad.cz/en" target="_blank" rel="noopener">Prague Castle</a>
+        <a class="btn sm" href="https://www.jewishmuseum.cz/en/" target="_blank" rel="noopener">Jewish Museum</a>
+        <a class="btn sm" href="https://pid.cz/en/" target="_blank" rel="noopener">PID תחבורה</a>
+        <a class="btn sm" href="https://bolt.eu" target="_blank" rel="noopener">Bolt</a>
+        <a class="btn sm" href="https://www.cnb.cz/en/" target="_blank" rel="noopener">שערי בנק צ'כיה</a>
+      </div>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:0">חשמל: 230V, שקע מסוג E. ייתכן שתצטרכו מתאם לחלק מהתקעים הישראליים.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--navy);color:#e9dfca;text-align:center;padding:56px 18px 40px;margin-top:56px}
+footer .en{display:block}
+footer .s1{letter-spacing:.3em;font-size:14px;opacity:.75;font-family:Heebo,sans-serif}
+footer .s2{font-size:clamp(34px,6vw,54px);color:var(--gold2);font-weight:600;letter-spacing:.08em;margin:8px 0}
+footer .s3{letter-spacing:.25em;font-size:15px}
+footer .s4{font-style:italic;font-size:22px;margin-top:18px}
+footer details{max-width:760px;margin:30px auto 0;font-size:13px;opacity:.75;text-align:right}
+footer details a{color:var(--gold2)}
+.fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:50;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);border:1px solid var(--gold2)}
+.fab svg{width:20px;height:20px}
+.sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(6,10,22,.55);backdrop-filter:blur(3px)}
+.sheet.on{display:flex;animation:fade .25s}
+.sbox{background:var(--card);width:min(720px,100%);max-height:88svh;overflow:auto;border-radius:26px 26px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+@media(min-width:760px){.sheet{align-items:center}.sbox{border-radius:26px}}
+.sbox .pimg{height:220px}
+.sin{padding:18px 20px}
+.sin h3{font-size:26px}
+.sclose{position:sticky;top:10px;float:left;margin:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(9,16,32,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
+.sclose svg{width:20px;height:20px}
+.tabs3{display:flex;gap:6px;margin:12px 0 6px}
+.toast{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;transition:.3s;font-size:15px;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<footer>
+  <span class="en s1">DESIGNED EXCLUSIVELY FOR</span>
+  <span class="en s2">YAACOBI &amp; TAL</span>
+  <span class="en s3">PRAGUE | JANUARY 2027</span>
+  <span class="en s4">YOUR JOURNEY, YOUR MEMORIES.</span>
+  <details><summary>מקורות, אימות וקרדיטים</summary>
+    <p>שעות פתיחה ומחירים נבדקו מול האתרים הרשמיים ו-prague.eu בדצמבר 2026. לרוב המקומות עוד לא פורסמו שעות ספציפיות לתאריכים 21–24.1.2027; מוצגות השעות הקבועות או החורפיות. המוזיאון היהודי פרסם רק את שעות 2026 (בחורף 09:00–16:30, סגור בשבתות). מומלץ לבדוק שוב בשבוע שלפני הטיסה.</p>
+    <p>שערי מטבע: הבנק המרכזי של צ'כיה (CNB). המפה סכמטית ואינה בקנה מידה מדויק.</p>
+    <p>תמונות מ-Wikimedia Commons, הוקטנו ונחתכו: <a href="https://commons.wikimedia.org/wiki/File:Prague_Castle_at_Night_viewed_from_Charles_Bridge.jpg" target="_blank" rel="noopener">Lucas Garron</a> · <a href="https://commons.wikimedia.org/wiki/File:Prague_Castle_from_Charles_Bridge_panorama.JPG" target="_blank" rel="noopener">Janmad</a> · <a href="https://commons.wikimedia.org/wiki/File:Prague_-_Palladium.jpg" target="_blank" rel="noopener">Tiia Monto</a> · <a href="https://commons.wikimedia.org/wiki/File:Astronomical_clock_in_Old_Town_Prague.jpg" target="_blank" rel="noopener">Yeuzio</a> · <a href="https://commons.wikimedia.org/wiki/File:Sinagoga_espa%C3%B1ola_de_Praga.jpg" target="_blank" rel="noopener">Xemenendura</a>. תנאי הרישיון בדפי הקבצים. למקומות בלי תמונה ברישיון חופשי יש כרטיס מאויר.</p>
+  </details>
+</footer>
+
+<button class="btn gold fab" id="fab"></button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sbox" id="sbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SHARE_URL = "";
+const IC = {
+ pin:'<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+ walk:'<circle cx="13" cy="4" r="2"/><path d="m9 21 2.5-7.5L15 17v4M7.5 12.5 10 8l4 1 2 4"/>',
+ tram:'<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 2h6"/>',
+ car:'<path d="M5 17H3v-4l2-5h14l2 5v4h-2M5 17h14"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>',
+ copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+ heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5a5.5 5.5 0 0 0-10 3.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ ticket:'<path d="M2 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>',
+ bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/>',
+ cup:'<path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+ glass:'<path d="M8 22h8M12 11v11M5 3h14l-7 8Z"/>',
+ game:'<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>',
+ castle:'<path d="M3 21V9l3-2v3h3V5l3-3 3 3v5h3V7l3 2v12ZM10 21v-5a2 2 0 0 1 4 0v5"/>'
+};
+const ic=(n,c='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${c}>${IC[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const DAYC={1:'var(--d1)',2:'var(--d2)',3:'var(--d3)',4:'var(--d4)'};
+const DAYHEX={1:'#c39645',2:'#3f6fc0',3:'#b2486e',4:'#3c8a78'};
+
+/* ---------- PLACES ---------- */
+const P={
+grandior:{he:'מלון גרנדיור',en:'Grandior Hotel Prague',cat:'hotel',days:[1,2,3,4],ll:[50.09008,14.43603],addr:'Na Poříčí 1052/42, 110 00 Prague 1',hours:"קבלה פועלת 24/7 · צ'ק אין מ-15:00 · צ'ק אאוט עד 11:00",desc:'מלון עיצוב עם 2 מסעדות, סאונה וחדר כושר 24/7, 5 דקות הליכה מ-Palladium ומתחנת המטרו Florenc.',tip:'נוחתים ב-10:00 — מבקשים מראש לשמור מזוודות עד שהחדר מוכן.',url:'https://www.hotel-grandior.cz',tel:'+420226295111',art:'#0e1a33,#2c4579',icon:'home'},
+airport:{he:'נמל התעופה ואצלב האוול',en:'Václav Havel Airport Prague',cat:'airport',days:[1,4],ll:[50.1008,14.2600],addr:'Václav Havel Airport Prague, Aviatická, 161 08 Praha 6',hours:'פתוח 24 שעות',desc:'שדה התעופה הבינלאומי של פראג, כ-15 ק"מ מהמלון.',tip:"ביום ראשון: הגיעו מוקדם כדי להחתים טופסי Tax Free במכס לפני הצ'ק אין.",url:'https://www.prg.aero/en',art:'#26375c,#5d7aa8',icon:'plane'},
+palladium:{he:'קניון פלדיום',en:'PALLADIUM',cat:'shop',days:[1],ll:[50.0889,14.4292],addr:'náměstí Republiky 1, 110 00 Praha 1',hours:'חנויות: כל יום 09:00–21:00 · סופרמרקט Albert: 07:00–22:00',price:'כניסה חופשית',desc:'מרכז הקניות הגדול במרכז פראג: 5 קומות, כ-180 חנויות וכ-20 מסעדות, בתוך מבנה צבאי היסטורי ששוחזר.',brands:'Reserved, Mango, Mohito, C&A, Vans, Columbia, Baťa, dm',food:'קומת אוכל בקומה +2, בתי קפה בכל הקומות',tip:'5 דקות הליכה מהמלון — אפשר לחזור לרגע להוריד שקיות. בדלפק שירות הלקוחות שואלים על Tax Free.',url:'https://www.palladiumpraha.cz/en/',img:'img/palladium.webp',taxfree:true},
+naprikope:{he:'נה פז׳יקופה',en:'Na Příkopě',cat:'shop',days:[1],ll:[50.0857,14.4255],addr:'Na Příkopě, 110 00 Praha 1',hours:'רחוב פתוח; רוב החנויות בערך 10:00–20:00 (משתנה מחנות לחנות)',price:'—',desc:'השדרה שבין מגדל האבקה לתחתית כיכר ואצלב — רשתות אופנה בינלאומיות בבניינים היסטוריים.',brands:'רשתות אופנה בינלאומיות ומרכזי קניות קטנים לאורך השדרה',tip:'מתחילים ממגדל האבקה (ליד Palladium) והולכים לכיוון כיכר ואצלב — כך היום זורם לכיוון אחד.',art:'#7a5a2b,#c39645',icon:'bag'},
+wenceslas:{he:'כיכר ואצלב',en:'Wenceslas Square',cat:'shop',days:[1],ll:[50.0810,14.4282],addr:'Václavské náměstí, 110 00 Praha 1',hours:'כיכר פתוחה; שעות החנויות משתנות',price:'—',desc:'השדרה המרכזית של העיר החדשה, עם פסל ואצלב הקדוש והמוזיאון הלאומי בראשה. חנויות אופנה, פסאז׳ים ובתי קפה.',brands:'Primark, C&A ועוד רשתות בינלאומיות',tip:'Primark נמצא בחלק העליון של הכיכר, ליד פינת Opletalova.',art:'#5a3d1d,#b08440',icon:'bag'},
+primark:{he:'פריימרק',en:'Primark Wenceslas Square',cat:'shop',days:[1],ll:[50.0803,14.4302],addr:'Václavské náměstí 47, 110 00 Praha 1',hours:'נפתח ב-09:00 · שעת סגירה: באתר הרשמי',price:'—',desc:'סניף הדגל הצ׳כי של Primark בבניין The Flow: שלוש קומות ו-4,600 מ"ר של אופנה, קוסמטיקה וכלי בית.',brands:'אופנה, הלבשה תחתונה, קוסמטיקה, מוצרי בית',tip:'בסופ"ש יש תורים לתאי ההלבשה; יום חמישי בצהריים שקט יותר.',url:'https://www.primark.com/cs-cz/stores/praha/vaclavske-namesti-47',art:'#11405e,#2f7ea8',icon:'bag'},
+castletram:{he:'תחנת חשמלית Pražský hrad',en:'Tram stop Pražský hrad',cat:'sight',days:[2],ll:[50.0933,14.3986],addr:'Pražský hrad tram stop, Mariánské hradby, 118 00 Praha 1',hours:'חשמלית 22',desc:'נקודת ההתחלה של יום שישי — בראש הגבעה, כך שכל הסיור במצודה ובמאלה סטרנה בירידה.',tip:'לא יורדים בתחנת Malostranská! ממשיכים עד Pražský hrad.',art:'#1e3a6e,#3f6fc0',icon:'tram'},
+castle:{he:'מצודת פראג',en:'Prague Castle',cat:'sight',days:[2],ll:[50.0905,14.4003],addr:'Hradčany, 119 08 Praha 1',hours:'מתחם: כל יום 06:00–22:00 · מבנים היסטוריים בחורף (1.11–31.3): 09:00–16:00',price:'Main Circuit (קתדרלה, ארמון מלכותי ישן, בזיליקת סנט ג׳ורג׳, סמטת הזהב): 450 CZK למבוגר',desc:'מתחם הטירה הגדול בעולם, מושב המלכים והנשיאים מהמאה ה-9.',tip:'חילופי המשמר כל שעה עגולה בשער Titans. בחורף המבנים נסגרים ב-16:00 — מגיעים בבוקר.',url:'https://www.hrad.cz/en',img:'img/castle.webp'},
+vitus:{he:'קתדרלת סנט ויטוס',en:'St. Vitus Cathedral',cat:'sight',days:[2],ll:[50.0909,14.4007],addr:'III. nádvoří 48/2, 119 01 Praha 1',hours:'כמו המצודה, בחורף 09:00–16:00',price:'כלול ב-Main Circuit · מגדל התצפית: 200 CZK',desc:'הקתדרלה הגותית בלב המצודה, עם ויטראז׳ של אלפונס מוחה. מגדל התצפית נותן את הנוף הגבוה בעיר.',tip:'הכניסה לחלק המרכזי של הקתדרלה דורשת כרטיס; את הכניסה הקדמית אפשר לראות חינם.',url:'https://www.hrad.cz/en',img:'img/castle.webp'},
+malastrana:{he:'מאלה סטרנה',en:'Malá Strana',cat:'sight',days:[2],ll:[50.0878,14.4036],addr:'Malostranské náměstí, 118 00 Praha 1',hours:'רובע פתוח',desc:'"הצד הקטן" — רובע בארוקי מתחת למצודה, עם סמטאות, כנסיית סנט ניקולס וגגות אדומים.',tip:'יורדים מהמצודה במדרגות הישנות (Staré zámecké schody) או ברחוב Nerudova.',art:'#7a2d3c,#c0586b',icon:'castle'},
+charles:{he:'גשר קארל',en:'Charles Bridge',cat:'sight',days:[2],ll:[50.0865,14.4114],addr:'Karlův most, 110 00 Praha 1',hours:'פתוח 24/7',price:'חינם',desc:'הגשר הגותי מהמאה ה-14 עם 30 פסלי הבארוק, מעל נהר הוולטבה.',tip:'הנוף הכי יפה למצודה הוא מהגשר לכיוון מערב. שימו לב לכיסים בצפיפות.',art:'#2b3d5e,#6b84ad',icon:'castle'},
+josefov:{he:'הרובע היהודי ובתי הכנסת',en:'Josefov · Jewish Museum',cat:'sight',days:[2],ll:[50.0901,14.4180],addr:'U Staré školy 1, 110 00 Praha 1 (מרכז מבקרים)',hours:'א׳–ו׳, בחורף 09:00–16:30 · סגור בשבתות ובחגים יהודיים · שעות 2027 טרם פורסמו',price:'כרטיס משולב: 600 CZK למבוגר, תקף ל-3 ימי פתיחה · בית הכנסת אלטנוי: כרטיס נפרד',desc:'בית הכנסת הספרדי, מייזל, פינקס וקלאוזן, ובית הקברות היהודי העתיק — אחד המכלולים היהודיים החשובים באירופה.',tip:'יום שישי הוא היום היחיד בטיול שזה פתוח (שבת סגור). בית הכנסת אלטנוי נסגר מוקדם יותר ביום שישי לפני כניסת השבת.',url:'https://www.jewishmuseum.cz/en/',img:'img/josefov.webp'},
+parizska:{he:'רחוב פריז׳סקה',en:'Pařížská Luxury Shopping Street',cat:'shop',days:[2],ll:[50.0897,14.4190],addr:'Pařížská, 110 00 Praha 1',hours:'רחוב פתוח; בוטיקים בערך 10:00–19:00 (משתנה)',price:'—',desc:'שדרת היוקרה של פראג, בין כיכר העיר העתיקה לנהר — בתי אופנה בינלאומיים בבנייני אר נובו.',brands:'בוטיקים של בתי אופנה ותכשיטים בינלאומיים',tip:'הרחוב חוצה את הרובע היהודי — משלבים אותו בהליכה מבתי הכנסת לכיכר.',art:'#141414,#7d6a45',icon:'bag'},
+oldtown:{he:'כיכר העיר העתיקה',en:'Old Town Square',cat:'sight',days:[2],ll:[50.0875,14.4213],addr:'Staroměstské náměstí, 110 00 Praha 1',hours:'כיכר פתוחה',price:'חינם',desc:'לב העיר העתיקה: כנסיית טין, בית העירייה הישן והבתים הצבעוניים.',tip:'לנוף מלמעלה: מגדל בית העירייה (ראו בכרטיס השעון האסטרונומי).',img:'img/clock.webp'},
+clock:{he:'השעון האסטרונומי',en:'Astronomical Clock · Old Town Hall',cat:'sight',days:[2],ll:[50.0870,14.4207],addr:'Staroměstské náměstí 1, 110 00 Praha 1',hours:'מגדל ופנים, ינואר–מרץ: כל יום 10:00–19:00',price:'350 CZK למבוגר · 50% הנחה בשעה הראשונה אחרי הפתיחה',desc:'שעון מ-1410, מהעתיקים בעולם שעדיין פועלים. בכל שעה עגולה מופיעים 12 השליחים.',tip:'מגיעים כמה דקות לפני השעה העגולה. כרטיסים רשמיים רק דרך Prague City Tourism.',url:'https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock/',img:'img/clock.webp'},
+levels:{he:'לבלס פראג',en:'LEVELS Prague',cat:'fun',days:[2],ll:[50.0822,14.4207],addr:'Národní 63/26, 110 00 Praha 1 (OD Máj, קומות 3–4)',hours:'א׳–ה׳ 10:00–24:00 · ו׳–ש׳ 10:00–02:00',price:'הכניסה חופשית; משלמים על משחקים ואטרקציות',desc:'מתחם בילוי על כמה קומות: יותר מ-200 משחקי ארקייד, סימולטורי מירוץ, מיני גולף, ביליארד, דארטס וקריוקי. ה-Infinite Bar משתרע על שתי קומות, ויש גם Hell Bar ו-Tiki Bar.',tip:'מטרו B לתחנת Národní třída. בערב שישי צפוי עומס — שווה להזמין שולחן או חבילה מראש.',url:'https://levelsprague.com/en',tel:'+420720772003',art:'#2a0f45,#b2486e',icon:'game'},
+fashionarena:{he:'פאשן ארנה',en:'Fashion Arena Prague Outlet',cat:'shop',days:[3],ll:[50.0728,14.5490],addr:'Zamenhofova 440, 108 00 Praha 10 – Štěrboholy',hours:'כל יום 10:00–20:00 (סגור רק ב-24–25.12 וב-1.1)',price:'כניסה חופשית',desc:'האאוטלט הגדול בצ׳כיה: יותר מ-200 מותגים ב-100 חנויות, בהנחות של 30–70% לאורך כל השנה. מתחם פתוח, אז מתלבשים חם.',brands:'Armani Outlet, Hugo Boss, Calvin Klein, Tommy Hilfiger, Lacoste, Gant, La Martina, Nike, Adidas, Skechers, Mango',food:'בתי קפה ומזנונים במתחם, כולל Amorino',tip:'מטרו A עד Depo Hostivař ומשם אוטובוס, או Bolt (כ-20–25 דק׳ מהמרכז). את רשימת המותגים המעודכנת בודקים באתר לפני הנסיעה.',url:'https://www.fashion-arena.cz',taxfree:true,art:'#5b1e33,#b2486e',icon:'bag'},
+chodov:{he:'וסטפילד חודוב',en:'Westfield Chodov',cat:'shop',days:[3],ll:[50.0306,14.4906],addr:'Roztylská 2321/19, 148 00 Praha 11',hours:'חנויות: כל יום 09:00–21:00',price:'כניסה חופשית',desc:'מרכזי הקניות הגדולים והמבוקרים בפראג, עם WiFi חינם בכל המתחם, מתחם מסעדות ובידור.',brands:'LEGO Store, Mango, C&A ועוד מאות חנויות',food:'מתחם מסעדות גדול',tip:'מטרו C לתחנת Chodov, או Bolt מ-Fashion Arena (כ-15–20 דק׳).',url:'https://www.westfield.com/en/czech-republic/chodov',taxfree:true,art:'#2e1d4f,#7d5fb0',icon:'bag'},
+imperial:{he:'קפה אימפריאל',en:'Café Imperial',cat:'food',g:['hotel','romantic'],ll:[50.0898,14.4325],addr:'Na Poříčí 15, 110 00 Praha 1',hours:'כל יום 07:00–23:00',price:'€€ (מדריך מישלן)',desc:'בית קפה-מסעדה מ-1914 עם קירות פסיפס קרמיקה מרהיבים, מטבח צ׳כי וצרפתי. מומלץ במדריך מישלן.',tip:'3 דקות הליכה מהמלון. Eggs Benedict לארוחת בוקר מאוחרת; לערב מזמינים מקום.',url:'https://www.cafeimperial.cz',tel:'+420246011440',art:'#3c2a12,#b08440',icon:'cup'},
+kavarnaod:{he:'קפה הבית העירוני',en:'Kavárna Obecní dům',cat:'food',g:['hotel'],ll:[50.0876,14.4282],addr:'náměstí Republiky 5, 110 00 Praha 1',hours:'כל יום 08:00–22:00',desc:'בית קפה אר נובו בקומת הקרקע של הבית העירוני (Obecní dům) — נברשות, מראות ועוגות.',tip:'מול Palladium — עצירת קפה ועוגה מושלמת ביום הראשון.',url:'https://www.kavarnaod.cz',art:'#4a3a1a,#c39645',icon:'cup'},
+orient:{he:'גרנד קפה אוריינט',en:'Grand Café Orient',cat:'food',g:['old','wenceslas'],ll:[50.0871,14.4258],addr:'Ovocný trh 19, 110 00 Praha 1',hours:'א׳–ו׳ 09:00–22:00 · שבת-ראשון 10:00–22:00 (לפי prague.eu: ב׳–ו׳ 09–22, סופ״ש 10–22)',desc:'בית הקפה הקוביסטי היחיד בעולם, בקומה הראשונה של בית "המדונה השחורה". הקינוח המפורסם: věneček מרובע.',tip:'בין מגדל האבקה ל-Na Příkopě — מתאים גם ליום השופינג במרכז.',art:'#1f3b33,#3c8a78',icon:'cup'},
+blackangels:{he:'בלאק אנג׳לס בר',en:"Black Angel's Bar",cat:'food',g:['old','bars'],ll:[50.0872,14.4209],addr:'Staroměstské náměstí 29, 110 00 Praha 1',hours:'כל יום 17:00–03:00',desc:'בר קוקטיילים בסגנון שנות ה-30 במרתף גותי מתחת למלון U Prince, ממש על כיכר העיר העתיקה.',tip:'אפשר להזמין שולחן באתר — כדאי בסופ״ש.',url:'https://www.blackangelsbar.cz',art:'#111,#5a4630',icon:'glass'},
+terasa:{he:'טראסה או זלאטה סטודנה',en:'Terasa U Zlaté studně',cat:'food',g:['castle','romantic'],ll:[50.0898,14.4045],addr:'U Zlaté studně 166/4, 118 00 Praha 1',hours:'כל יום: בוקר 07:30–10:30 · צהריים 12:00–16:00 · ערב 18:00–23:00',desc:'מסעדת פיין דיינינג על גג מלון Golden Well, צמודה לכניסה למצודה, עם אחד הנופים היפים על גגות פראג.',tip:'הזמנה מראש היא חובה. בחורף יושבים בפנים, ליד החלונות הגדולים — בקשו שולחן עם נוף.',url:'https://www.terasauzlatestudne.cz',art:'#1e2a44,#7a6a4a',icon:'glass'},
+kampa:{he:'קמפה פארק',en:'Kampa Park',cat:'food',g:['castle','romantic'],ll:[50.0856,14.4098],addr:'Na Kampě 8b, 118 00 Praha 1',hours:'כל יום: צהריים 11:30–15:30 · ערב 17:30–23:30',price:'€€€ (מדריך מישלן)',desc:'מסעדה על שפת הנהר, צמודה לגשר קארל, עם גן חורף ונוף לגשר. מומלצת במדריך מישלן.',tip:'לארוחת ערב חובה להזמין. בקשו את הגן החורפי.',url:'https://www.kampagroup.com',tel:'+420296826112',art:'#0f2a3a,#3f6fc0',icon:'glass'},
+mlynec:{he:'מלינץ',en:'Mlýnec',cat:'food',g:['castle','romantic','old'],ll:[50.0857,14.4136],addr:'Novotného lávka 9, 110 00 Praha 1',hours:'ג׳–א׳ 11:30–22:00 (לפי prague.eu)',price:'€€€ (מדריך מישלן)',desc:'מטבח צ׳כי מודרני עם חלונות מהרצפה לתקרה הצופים ישר על גשר קארל. מומלצת במדריך מישלן.',tip:'בהזמנה בקשו שולחן עם נוף לגשר.',url:'https://www.mlynec.cz',tel:'+420277000777',art:'#2a1f3d,#7a5fb0',icon:'glass'},
+louvre:{he:'קפה לובר',en:'Café Louvre',cat:'food',g:['wenceslas'],ll:[50.0821,14.4187],addr:'Národní 22, 110 00 Praha 1',hours:'ב׳–ו׳ 08:00–23:30 · שבת-ראשון 09:00–23:30',desc:'בית הקפה מ-1902 שבו ישבו קפקא ואיינשטיין. ארוחות בוקר צ׳כיות ועוגות בית במחירים סבירים.',tip:'200 מטר מ-LEVELS — מתאים לארוחת ערב לפני הבילוי ביום שישי.',url:'https://www.cafelouvre.cz/en',art:'#3a2414,#9c6b3c',icon:'cup'},
+hemingway:{he:'המינגווי בר',en:'Hemingway Bar',cat:'food',g:['bars'],ll:[50.0838,14.4153],addr:'Karoliny Světlé 26, 110 00 Praha 1',hours:'א׳–ה׳ 17:00–01:00 · ו׳–ש׳ 17:00–02:00',desc:'בר קוקטיילים אינטימי בהשראת המינגווי — אבסינת, רום ושמפניה. מופיע ברשימת 50 Best Discovery.',tip:'קטן ומבוקש — מגיעים מוקדם או מזמינים.',url:'https://www.hemingwaybar.cz',art:'#2b1b10,#8a5a2b',icon:'glass'}
+};
+P.levels.g=['wenceslas','bars'];
+
+/* ---------- DAYS ---------- */
+const DAYS=[
+{n:1,date:'יום חמישי · 21.01.2027',iso:'2027-01-21',en:'WELCOME TO PRAGUE',sub:'נחיתה, היכרות עם העיר ושופינג',img:'img/palladium.webp',items:[
+ {t:'נחיתה בפראג בשעה 10:00',p:'airport'},
+ {t:'נסיעה משדה התעופה למלון והשארת המזוודות',p:'grandior'},
+ {t:'קניון PALLADIUM וארוחת צהריים',p:'palladium'},
+ {t:'שיטוט ברחוב הקניות Na Příkopě',p:'naprikope'},
+ {t:'כיכר ואצלב וחנויות האופנה',p:'wenceslas'},
+ {t:'ביקור ב-Primark',p:'primark'},
+ {t:'חזרה למלון, קבלת החדר ומנוחה',p:'grandior'},
+ {t:'ארוחת ערב ובילוי במרכז העיר',x:'taste'}]},
+{n:2,date:'יום שישי · 22.01.2027',iso:'2027-01-22',en:'THE MAGIC OF OLD PRAGUE',sub:'האתרים הקלאסיים והיפים של פראג',img:'img/castle.webp',warn:'חשוב: מגיעים למצודה מלמעלה, עם חשמלית 22 לתחנת Pražský hrad. כך כל המסלול בירידה, בלי העלייה התלולה ברגל.',items:[
+ {t:'ארוחת בוקר במלון',p:'grandior'},
+ {t:'חשמלית 22 לתחנת Pražský hrad',p:'castletram'},
+ {t:'מצודת פראג',p:'castle'},
+ {t:'קתדרלת סנט ויטוס ותצפיות על העיר',p:'vitus'},
+ {t:'ירידה דרך רובע מאלה סטרנה',p:'malastrana'},
+ {t:'חציית גשר קארל',p:'charles'},
+ {t:'הרובע היהודי ובתי הכנסת (פתוח עד 16:30)',p:'josefov'},
+ {t:'רחוב חנויות היוקרה Pařížská',p:'parizska'},
+ {t:'כיכר העיר העתיקה',p:'oldtown'},
+ {t:'השעון האסטרונומי',p:'clock'},
+ {t:'צהריים, בתי קפה ושיטוט בסמטאות',x:'taste'},
+ {t:'חזרה למלון למנוחה',p:'grandior'},
+ {t:'ערב ב-LEVELS Prague: ארקייד, סימולטורים וקוקטיילים',p:'levels'}]},
+{n:3,date:'יום שבת · 23.01.2027',iso:'2027-01-23',en:'SHOPPING DAY',sub:'יום המוקדש לשופינג ולמותגים',art:'#5b1e33,#b2486e',items:[
+ {t:'ארוחת בוקר במלון',p:'grandior'},
+ {t:'Fashion Arena Prague Outlet',p:'fashionarena'},
+ {t:'המשך ל-Westfield Chodov',p:'chodov'},
+ {t:'ארוחת צהריים בקניון והמשך קניות',p:'chodov'},
+ {t:'חזרה למלון, מנוחה והתארגנות',p:'grandior'},
+ {t:'ארוחת ערב אחרונה בפראג ובילוי לילי',x:'taste'}]},
+{n:4,date:'יום ראשון · 24.01.2027',iso:'2027-01-24',en:'GOODBYE PRAGUE',sub:'ארוחת בוקר אחרונה וחזרה הביתה',art:'#1d3b36,#3c8a78',items:[
+ {t:'השכמה וארוחת בוקר במלון',p:'grandior'},
+ {t:"צ'ק אאוט (עד 11:00)",p:'grandior'},
+ {t:'נסיעה לנמל התעופה ואצלב האוול',p:'airport'},
+ {t:'החתמת טופסי Tax Free במכס, לפני מסירת המזוודות',p:'airport'},
+ {t:'חזרה הביתה'}]}
+];
+
+/* ---------- STATE ---------- */
+const KEY='pwe-yt-v1';
+const DEF={done:{},fav:{},vis:{},notes:{},shop:[],pack:null,exp:[],rates:{eur:24.495,ils:6.814},theme:'',open:{}};
+let S=JSON.parse(JSON.stringify(DEF));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(r))}catch(e){}}
+const PACK0=['דרכונים','ביטוח נסיעות','כרטיסי אשראי + מעט CZK','מעיל חורף אטום לרוח','כובע, צעיף וכפפות למסך מגע','שכבות תרמיות','נעליים אטומות למים עם אחיזה','מטריה קטנה','מתאם חשמל לשקע E','מטען וסוללה ניידת','אפליקציית Bolt מותקנת','אפליקציית PID Lítačka מותקנת','קרם ידיים ושפתון לחות','תיק מתקפל לקניות'];
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+/* ---------- HELPERS ---------- */
+const gm=(p,mode)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.en+', '+p.addr)+'&travelmode='+mode;
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg||'הועתק')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?(msg||'הועתק'):'לא ניתן להעתיק — סמנו והעתיקו ידנית: '+txt)}}
+const pimg=(p,extra='')=>p.img?`<div class="pimg" style="background-image:url(${p.img})">${extra}</div>`:`<div class="pimg art" style="background:linear-gradient(135deg,${p.art})">${ic(p.icon||'pin')}${extra}</div>`;
+function navBtns(p,sm){return `<a class="btn ${sm?'sm':''}" href="${gm(p,'walking')}" target="_blank" rel="noopener">${ic('walk')}ברגל</a><a class="btn ${sm?'sm':''}" href="${gm(p,'transit')}" target="_blank" rel="noopener">${ic('tram')}תח״צ</a><a class="btn ${sm?'sm':''}" href="${gm(p,'driving')}" target="_blank" rel="noopener">${ic('car')}רכב</a>`}
+const boltBtn=(id,sm)=>`<a class="btn bolt ${sm?'sm':''}" href="https://bolt.eu" target="_blank" rel="noopener" data-bolt="${id}">${ic('car')}הזמנת Bolt</a>`;
+
+/* ---------- SHEET ---------- */
+let lastFocus;
+function openSheet(html){lastFocus=document.activeElement;$('sbox').innerHTML=`<button class="sclose" data-close aria-label="סגירה">${ic('x')}</button>`+html;$('sheet').classList.add('on');document.body.style.overflow='hidden';$('sbox').querySelector('.sclose').focus()}
+function closeSheet(){$('sheet').classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function openPlace(id){
+ const p=P[id];if(!p)return;
+ const row=(i,l,v)=>v?`<div class="meta">${ic(i)}<div><b>${l}:</b> ${esc(v)}</div></div>`:'';
+ openSheet(`${pimg(p)}<div class="sin">
+  <h3>${esc(p.he)}</h3><div class="en" style="font-size:22px;color:var(--gold);text-align:right">${esc(p.en)}</div>
+  <p style="margin:8px 0 4px">${esc(p.desc)}</p>
+  ${row('pin','כתובת',p.addr)}${row('clock','שעות',p.hours)}${row('ticket','מחיר',p.price&&p.price!=='—'?p.price:'')}${row('bag','מותגים וחנויות',p.brands)}${row('cup','אוכל',p.food)}${p.taxfree?row('check','Tax Free','מינימום 2,001 CZK לסוחר ביום; חפשו שלט Tax Free'):''}${row('bulb','טיפ',p.tip)}
+  <div class="drow">${navBtns(p)}</div>
+  <div class="drow">${boltBtn(id)}<button class="btn" data-copy="${id}">${ic('copy')}העתקת כתובת</button>${p.url?`<a class="btn" href="${p.url}" target="_blank" rel="noopener">${ic('globe')}אתר רשמי</a>`:''}${p.tel?`<a class="btn" href="tel:${p.tel}">${ic('phone')}<span dir="ltr">${p.tel.replace(/^\+420/,'+420 ')}</span></a>`:''}</div>
+  <div class="drow"><button class="btn ${S.vis[id]?'gold':''}" data-vis="${id}">${ic('check')}${S.vis[id]?'ביקרנו כאן ✓':'ביקרנו כאן'}</button><button class="btn ${S.fav[id]?'gold':''}" data-fav="${id}">${ic('heart')}${S.fav[id]?'במועדפים':'שמירה במועדפים'}</button></div>
+  <p style="font-size:12px;color:var(--mut);margin:14px 0 0">שעות ומחירים לפי מקורות רשמיים, דצמבר 2026. שעות ספציפיות לינואר 2027 טרם פורסמו ברוב המקומות.</p>
+ </div>`);
+}
+function hotelSheet(){
+ const p=P.grandior;
+ openSheet(`<div class="sin"><small class="en" style="font-size:18px;color:var(--gold)">TAKE ME HOME</small><h3>חזרה למלון</h3><p style="color:var(--mut);margin:6px 0 0" dir="ltr">${esc(p.addr)}</p>
+ <div class="drow">${navBtns(p)}</div><div class="drow">${boltBtn('grandior')}<button class="btn" data-copy="grandior">${ic('copy')}העתקת כתובת</button><a class="btn" href="tel:${p.tel}">${ic('phone')}התקשרות למלון</a></div></div>`)
+}
+
+/* ---------- RENDER: PLAN ---------- */
+function dayPct(d){const n=d.items.length;let c=0;d.items.forEach((_,i)=>{if(S.done[d.n+'-'+i])c++});return {c,n,p:Math.round(c/n*100)}}
+function renderDays(){
+ $('days').innerHTML=DAYS.map(d=>{const q=dayPct(d);const open=S.open[d.n];
+ const bg=d.img?`background-image:url(${d.img})`:`background:linear-gradient(135deg,${d.art})`;
+ return `<article class="day ${open?'open':''}" style="--dc:${DAYC[d.n]}" id="day${d.n}">
+  <button class="dhead" data-day="${d.n}" aria-expanded="${!!open}"><div class="dimg" style="${bg}"><span class="tag">${esc(d.date)}</span><div><div class="en">${d.en}</div><div style="font-size:17px;margin-top:4px">${esc(d.sub)}</div></div></div>
+  <div class="dmeta"><p>${q.c} מתוך ${q.n} בוצעו</p><span class="pct">${q.p}%</span>${ic('down','class="chev"')}</div></button>
+  <div class="dbody">${d.warn?`<div class="warn">${esc(d.warn)}</div>`:''}<ul class="items">${d.items.map((it,i)=>{const k=d.n+'-'+i,p=it.p&&P[it.p];return `<li class="${S.done[k]?'done':''}"><button class="ck" data-done="${k}" aria-label="סימון: ${esc(it.t)}" aria-pressed="${!!S.done[k]}">${ic('check')}</button><div class="it">${esc(it.t)}${p?`<div class="plink"><button class="chip" data-place="${it.p}">${ic('pin')}${esc(p.en)}</button><a class="chip" href="${gm(p,'walking')}" target="_blank" rel="noopener">${ic('walk')}ניווט</a>${S.fav[it.p]?`<span class="chip on">${ic('heart')}מועדף</span>`:''}</div>`:''}${it.x?`<div class="plink"><a class="chip" href="#${it.x}">${ic('cup')}המלצות אוכל ובילוי</a></div>`:''}</div></li>`}).join('')}</ul>
+  ${d.n===2?`<div class="drow"><a class="btn sm gold" href="#map" data-route>${ic('walk')}מסלול ההליכה במפה</a></div>`:''}
+  <label style="display:block;margin-top:12px;font-weight:500" for="note${d.n}">ההערות שלנו ליום הזה</label><textarea class="note" id="note${d.n}" data-note="${d.n}" placeholder="הזמנות, רעיונות, מה לא לשכוח...">${esc(S.notes[d.n]||'')}</textarea>
+  </div></article>`}).join('');
+}
+function renderProgress(){
+ let c=0,n=0;DAYS.forEach(d=>{const q=dayPct(d);c+=q.c;n+=q.n});const p=Math.round(c/n*100);
+ $('ring').style.setProperty('--p',p);$('ringTxt').textContent=p+'%';
+ $('progTxt').textContent=`${c} מתוך ${n} תחנות בוצעו · ${Object.keys(S.vis).filter(k=>S.vis[k]).length} מקומות סומנו "ביקרנו"`;
+ $('dayBars').innerHTML=DAYS.map(d=>`<div title="יום ${d.n}"><i style="width:${dayPct(d).p}%;background:${DAYC[d.n]}"></i></div>`).join('');
+}
+
+/* ---------- RENDER: CARDS ---------- */
+function card(id){const p=P[id];
+ return `<div class="pc" role="button" tabindex="0" data-place="${id}">${pimg(p,`<span class="fav ${S.fav[id]?'on':''}">${ic('heart')}</span>`)}<div class="pbody"><h3>${esc(p.he)}</h3><div class="en">${esc(p.en)}</div>${S.vis[id]?'<span class="vis">ביקרנו ✓</span>':''}<p>${esc(p.desc)}</p><div class="meta">${ic('clock')}<span>${esc(p.hours)}</span></div><div class="meta">${ic('pin')}<span dir="ltr" style="text-align:right">${esc(p.addr)}</span></div></div></div>`}
+function renderShop(){$('shopCards').innerHTML=['palladium','naprikope','wenceslas','primark','parizska','fashionarena','chodov'].map(card).join('')}
+const TG=[['all','הכול'],['hotel','ליד מלון Grandior'],['old','העיר העתיקה'],['castle','המצודה וגשר קארל'],['wenceslas','כיכר ואצלב'],['romantic','ארוחת ערב רומנטית'],['bars','ברים וקוקטיילים'],['fav','המועדפים שלנו']];
+let tf='all';
+function renderTaste(){
+ $('tasteFilters').innerHTML=TG.map(([k,l])=>`<button class="chip ${tf===k?'on':''}" data-tf="${k}">${l}</button>`).join('');
+ const ids=Object.keys(P).filter(k=>P[k].g&&(tf==='all'||(tf==='fav'?S.fav[k]:P[k].g.includes(tf))));
+ $('tasteCards').innerHTML=ids.length?ids.map(card).join(''):'<p class="empty">עוד לא שמרתם מקומות במועדפים.</p>';
+}
+
+/* ---------- HOTEL ---------- */
+function renderHotel(){const p=P.grandior;
+ const walk='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Grandior Hotel Prague, Na Poříčí 42, Prague')+'&destination='+encodeURIComponent('Old Town Square, Prague')+'&travelmode=walking';
+ $('hotelBtns').innerHTML=`<a class="btn" href="${p.url}" target="_blank" rel="noopener">${ic('globe')}האתר הרשמי של המלון</a><a class="btn" href="${gm(p,'driving')}" target="_blank" rel="noopener">${ic('pin')}ניווט ב-Google Maps</a>${boltBtn('grandior')}<button class="btn" data-copy="grandior">${ic('copy')}העתקת כתובת המלון</button><a class="btn" href="${walk}" target="_blank" rel="noopener">${ic('walk')}הליכה למרכז העיר</a><a class="btn" href="tel:${p.tel}">${ic('phone')}<span>יצירת קשר: <span dir="ltr">+420 226 295 111</span></span></a>`}
+
+/* ---------- TRANSPORT ---------- */
+const RT=[['airport','grandior','משדה התעופה למלון'],['grandior','castletram','מהמלון למצודת פראג','יעד: תחנת Pražský hrad, ראש הגבעה'],['grandior','fashionarena','מהמלון ל-Fashion Arena'],['fashionarena','chodov','מ-Fashion Arena ל-Westfield Chodov'],['grandior','levels','מהמלון ל-LEVELS'],['here','grandior','חזרה למלון','מכל מקום'],['grandior','airport','מהמלון לשדה התעופה']];
+function renderRoutes(){$('boltRoutes').innerHTML=RT.map(([a,b,l,s])=>{const B=P[b];const url=a==='here'?gm(B,'driving'):'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(P[a].en+', '+P[a].addr)+'&destination='+encodeURIComponent(B.en+', '+B.addr)+'&travelmode=driving';
+ return `<div class="route"><div class="rt">${l}<small>${esc(s||B.en)}</small></div>${boltBtn(b,1)}<a class="btn sm" href="${url}" target="_blank" rel="noopener">${ic('pin')}מסלול</a></div>`}).join('')}
+
+/* ---------- MAP ---------- */
+const MV={center:{la:[50.0786,50.0948],lo:[14.3955,14.4445],l:'מרכז העיר'},city:{la:[50.022,50.108],lo:[14.245,14.565],l:'כל פראג'}};
+const RIVER=[[50.060,14.4135],[50.070,14.4128],[50.075,14.4125],[50.0790,14.4118],[50.0825,14.4122],[50.0850,14.4127],[50.0875,14.4135],[50.0900,14.4150],[50.0925,14.4180],[50.0940,14.4230],[50.0950,14.4300],[50.0965,14.4370],[50.0990,14.4430],[50.1030,14.4470],[50.1080,14.4440],[50.1120,14.4380]];
+const FRI=['castletram','castle','vitus','malastrana','charles','josefov','parizska','oldtown','clock'];
+const MF=[['all','הכול'],['d1','יום 1'],['d2','יום 2'],['d3','יום 3'],['d4','יום 4'],['shop','שופינג'],['sight','אטרקציות'],['food','אוכל ובילוי']];
+let mv='center',mf='all';
+function proj(v,la,lo){const k=Math.cos(50.08*Math.PI/180),W=(v.lo[1]-v.lo[0])*k,S2=1000/W;return [(lo-v.lo[0])*k*S2,(v.la[1]-la)*S2]}
+function pcolor(p){if(p.cat==='hotel')return '#0e1a33';if(p.cat==='food')return '#8a8f9c';return DAYHEX[p.days[0]]}
+function visibleM(id){const p=P[id];if(mf==='all')return true;if(mf[0]==='d')return (p.days||[]).includes(+mf[1])||p.cat==='hotel';if(mf==='food')return p.cat==='food'||p.cat==='fun';return p.cat===mf}
+function renderMap(){
+ $('mapViews').innerHTML=Object.entries(MV).map(([k,v])=>`<button class="chip ${mv===k?'on':''}" data-mv="${k}">${v.l}</button>`).join('');
+ $('mapFilters').innerHTML=MF.map(([k,l])=>`<button class="chip ${mf===k?'on':''}" data-mf="${k}">${k[0]==='d'&&k!=='all'?`<span class="dot" style="background:${DAYHEX[k[1]]}"></span>`:''}${l}</button>`).join('');
+ const v=MV[mv],k=Math.cos(50.08*Math.PI/180),H=(v.la[1]-v.la[0])*1000/((v.lo[1]-v.lo[0])*k);
+ const svg=$('map');svg.setAttribute('viewBox',`0 0 1000 ${H.toFixed(0)}`);
+ const dark=getComputedStyle(document.body).backgroundColor;const isDark=/rgb\((\d+)/.exec(dark)&&+/rgb\((\d+)/.exec(dark)[1]<80;
+ const land=isDark?'#13203d':'#f3ecdd',water=isDark?'#1f3a6b':'#b9d3ea',grid=isDark?'#1c2c4f':'#e6dcc8';
+ let s=`<rect width="1000" height="${H}" fill="${land}"/>`;
+ for(let i=1;i<10;i++)s+=`<line x1="${i*100}" y1="0" x2="${i*100}" y2="${H}" stroke="${grid}" stroke-width="1"/>`;
+ for(let y=100;y<H;y+=100)s+=`<line x1="0" y1="${y}" x2="1000" y2="${y}" stroke="${grid}" stroke-width="1"/>`;
+ s+=`<polyline points="${RIVER.map(r=>proj(v,r[0],r[1]).join(',')).join(' ')}" fill="none" stroke="${water}" stroke-width="${mv==='center'?34:12}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const rv=proj(v,50.0805,14.4123);s+=`<text x="${rv[0]+(mv==='center'?-30:-14)}" y="${rv[1]}" transform="rotate(-80 ${rv[0]+(mv==='center'?-30:-14)} ${rv[1]})" font-size="${mv==='center'?26:18}" font-style="italic" fill="${isDark?'#7fa3d8':'#4a7bb0'}" font-family="Cormorant Garamond,serif">Vltava</text>`;
+ if(mv==='center'&&(mf==='all'||mf==='d2'||mf==='sight'))s+=`<polyline points="${FRI.map(i=>proj(v,...P[i].ll).join(',')).join(' ')}" fill="none" stroke="${DAYHEX[2]}" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>`;
+ let out=0;const lab=mv==='center'?{grandior:1,castle:1,charles:1,oldtown:1,levels:1,josefov:1}:{grandior:1,airport:1,fashionarena:1,chodov:1,palladium:0};
+ const ids=Object.keys(P).sort((a,b)=>(P[a].cat==='hotel')-(P[b].cat==='hotel'));
+ ids.forEach(id=>{const p=P[id];if(!visibleM(id))return;const [x,y]=proj(v,...p.ll);if(x<-5||x>1005||y<-5||y>H+5){out++;return}
+  const C=mv==='center',r=p.cat==='hotel'?(C?22:16):(p.cat==='food'?(C?10:7):(C?15:11)),fs=C?24:20;
+  s+=`<g class="mk" data-place="${id}" tabindex="0" role="button" aria-label="${esc(p.he)}"><circle cx="${x}" cy="${y}" r="${r+12}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="${pcolor(p)}" stroke="${p.cat==='hotel'?'#d9bb7c':'#fff'}" stroke-width="${C?4:3}"/>${p.cat==='hotel'?`<text x="${x}" y="${y+r*.38}" text-anchor="middle" font-size="${r}" font-weight="700" fill="#d9bb7c">H</text>`:''}${lab[id]?`<text class="mlab" font-size="${fs}" stroke-width="${C?7:6}" x="${x>700?x-r-6:x+r+6}" text-anchor="${x>700?'end':'start'}" y="${y+fs*.35}">${esc(p.en.split(' · ')[0])}</text>`:''}</g>`});
+ svg.innerHTML=s;
+ $('mapNote').textContent=(out?`${out} מקומות מחוץ לתצוגה (שדה התעופה, האאוטלט, צ'ודוב) — עברו ל"כל פראג". `:'')+'מפה סכמטית, לא בקנה מידה מדויק. נקודות אפורות = מסעדות ובתי קפה.';
+ $('legend').innerHTML=DAYS.map(d=>`<span><span class="dot" style="background:${DAYHEX[d.n]}"></span> ${d.date.split(' · ')[0]}</span>`).join('')+`<span><span class="dot" style="background:#0e1a33;outline:2px solid #d9bb7c"></span> המלון</span><span><span class="dot" style="background:#8a8f9c"></span> אוכל</span>`;
+}
+function renderFri(){
+ const a='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Pražský hrad tram stop, Prague')+'&destination='+encodeURIComponent('Charles Bridge, Prague')+'&waypoints='+encodeURIComponent('St. Vitus Cathedral, Prague|Malostranské náměstí, Prague')+'&travelmode=walking';
+ const b='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Charles Bridge, Prague')+'&destination='+encodeURIComponent('Old Town Square, Prague')+'&waypoints='+encodeURIComponent('Spanish Synagogue, Prague|Pařížská, Prague')+'&travelmode=walking';
+ $('friRoute').innerHTML=`<a class="btn gold" href="${a}" target="_blank" rel="noopener">${ic('walk')}קטע 1: מצודה ← גשר קארל</a><a class="btn gold" href="${b}" target="_blank" rel="noopener">${ic('walk')}קטע 2: גשר ← רובע יהודי ← העיר העתיקה</a>`}
+
+/* ---------- LISTS ---------- */
+function listHTML(arr,kind){return arr.length?arr.map(x=>`<li class="${x.d?'done':''}"><button class="ck" data-lt="${kind}" data-id="${x.id}" aria-pressed="${!!x.d}" aria-label="סימון">${ic('check')}</button><span>${esc(x.t)}</span><button class="x" data-del="${kind}" data-id="${x.id}" aria-label="מחיקה">${ic('trash')}</button></li>`).join(''):'<li class="empty">הרשימה ריקה.</li>'}
+function renderLists(){$('shopList').innerHTML=listHTML(S.shop,'shop');$('packList').innerHTML=listHTML(S.pack,'pack')}
+const toCZK=(a,c)=>c==='EUR'?a*S.rates.eur:c==='ILS'?a*S.rates.ils:a;
+const fmt=n=>n.toLocaleString('he-IL',{maximumFractionDigits:0});
+function renderExp(){
+ $('expList').innerHTML=S.exp.length?S.exp.map(x=>`<li><span>${esc(x.t)}</span><span dir="ltr" style="flex:none">${esc(fmt(x.a))} ${esc(x.c)}</span><button class="x" data-del="exp" data-id="${x.id}" aria-label="מחיקה">${ic('trash')}</button></li>`).join(''):'<li class="empty">עוד אין הוצאות.</li>';
+ const czk=S.exp.reduce((s,x)=>s+toCZK(x.a,x.c),0);$('expTot').textContent=`${fmt(czk)} CZK ≈ ₪${fmt(czk/S.rates.ils)}`}
+
+/* ---------- FX ---------- */
+let fxLock=false;
+function fx(from){if(fxLock)return;fxLock=true;const v=parseFloat(($('fx'+from).value||'').replace(',','.'));
+ if(isNaN(v)){['CZK','ILS','EUR'].forEach(c=>{if(c!==from)$('fx'+c).value=''})}else{const czk=toCZK(v,from);['CZK','ILS','EUR'].forEach(c=>{if(c===from)return;const o=c==='CZK'?czk:c==='EUR'?czk/S.rates.eur:czk/S.rates.ils;$('fx'+c).value=(Math.round(o*100)/100).toString()})}
+ fxLock=false}
+function renderRates(){$('rEUR').value=S.rates.eur;$('rILS').value=S.rates.ils;
+ $('rateSrc').textContent=(S.rates.eur===24.495&&S.rates.ils===6.814)?'מקור: השער הרשמי של הבנק המרכזי של צ׳כיה (CNB) מ-11.12.2026. אפשר לעדכן את השער ידנית. בפועל, בהמרה בעיר ובכרטיס האשראי השער פחות טוב.':'שער שהוזן ידנית. השער הרשמי מ-11.12.2026: 1€ = 24.495 CZK, 1₪ = 6.814 CZK.'}
+
+/* ---------- CLOCK ---------- */
+const LAND=Date.UTC(2027,0,21,9,0,0);
+function pragueDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Prague'}).format(new Date())}
+function tripDay(){const d=pragueDate();const i=DAYS.findIndex(x=>x.iso===d);return i<0?null:DAYS[i]}
+function renderClock(){
+ const now=Date.now(),td=tripDay();
+ if(td){$('clockBox').innerHTML=`<div class="nowcard"><span>אנחנו בפראג!</span><br><b>יום ${td.n} מתוך 4 · ${td.en}</b><div style="margin-top:4px">${esc(td.sub)}</div></div>`;return}
+ if(now>Date.UTC(2027,0,24,23)){$('clockBox').innerHTML=`<div class="nowcard"><b>YOUR JOURNEY, YOUR MEMORIES.</b><div>החופשה הסתיימה — ההערות והסימונים שלכם נשמרו כאן.</div></div>`;return}
+ let s=Math.max(0,Math.floor((LAND-now)/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+ const box=$('clockBox');if(!box.querySelector('.cd'))box.innerHTML='<div style="font-size:14px;opacity:.85;margin-bottom:8px">עד הנחיתה בפראג</div><div class="cd"><div><b id="cdD"></b><span>ימים</span></div><div><b id="cdH"></b><span>שעות</span></div><div><b id="cdM"></b><span>דקות</span></div><div><b id="cdS"></b><span>שניות</span></div></div>';
+ $('cdD').textContent=d;$('cdH').textContent=String(h).padStart(2,'0');$('cdM').textContent=String(m).padStart(2,'0');$('cdS').textContent=String(s).padStart(2,'0');
+}
+function todaySheet(){
+ const td=tripDay();const d=td||(Date.now()<LAND?DAYS[0]:DAYS[3]);
+ const lead=td?`היום — יום ${d.n}`:(Date.now()<LAND?'החופשה עוד לא התחילה. ככה ייראה היום הראשון:':'החופשה הסתיימה. היום האחרון היה:');
+ openSheet(`<div class="dimg" style="${d.img?`background-image:url(${d.img})`:`background:linear-gradient(135deg,${d.art})`};height:170px"><div><div class="en">${d.en}</div><div>${esc(d.date)}</div></div></div><div class="sin"><p style="margin-top:0;color:var(--mut)">${lead}</p>${d.warn?`<div class="warn">${esc(d.warn)}</div>`:''}<ul class="items" style="--dc:${DAYC[d.n]}">${d.items.map((it,i)=>{const k=d.n+'-'+i;return `<li class="${S.done[k]?'done':''}"><button class="ck" data-done="${k}" aria-pressed="${!!S.done[k]}" aria-label="סימון">${ic('check')}</button><div class="it">${esc(it.t)}${it.p?` <button class="chip" data-place="${it.p}">${ic('pin')}פרטים</button>`:''}</div></li>`}).join('')}</ul><div class="drow"><a class="btn gold" href="#plan" data-openday="${d.n}">לכל פרטי היום</a></div></div>`)}
+
+/* ---------- SHARE / OTHER ---------- */
+const shareURL=()=>SHARE_URL||location.href;
+function wa(){const t='PRAGUE WINTER ESCAPE ✦ YAACOBI & TAL\n21–24.01.2027\n'+shareURL();return 'https://wa.me/?text='+encodeURIComponent(t)}
+function homeSheet(){openSheet(`<div class="sin"><h3>הוספה למסך הבית</h3><p>פותחים את הקישור לאתר בדפדפן של הטלפון (לא מתוך וואטסאפ), ואז:</p><ul class="facts"><li><b>iPhone</b><span>ב-Safari: כפתור השיתוף ← "הוספה למסך הבית"</span></li><li><b>Android</b><span>ב-Chrome: תפריט ⋮ ← "הוספה למסך הבית"</span></li></ul><h3 style="font-size:20px;margin-top:16px">שימוש בלי אינטרנט</h3><p style="color:var(--mut)">האתר מתארח בשרת שלא מאפשר מצב לא-מקוון מלא, ולכן אין הבטחה שייטען בלי רשת. גיבוי בטוח: מעתיקים את כל התוכנית, כולל הכתובות, כטקסט לאפליקציית הפתקים.</p><button class="btn gold" data-copyplan>${ic('copy')}העתקת התוכנית כטקסט</button></div>`)}
+function planText(){return 'PRAGUE WINTER ESCAPE — YAACOBI & TAL\nמלון: Grandior Hotel Prague, '+P.grandior.addr+', +420 226 295 111\n\n'+DAYS.map(d=>`${d.date} — ${d.en}\n`+d.items.map(it=>'• '+it.t+(it.p&&it.p!=='grandior'?` (${P[it.p].en}, ${P[it.p].addr})`:'')).join('\n')+(S.notes[d.n]?'\nהערות: '+S.notes[d.n]:'')).join('\n\n')}
+function favSheet(){const ids=Object.keys(S.fav).filter(k=>S.fav[k]&&P[k]);openSheet(`<div class="sin"><h3>המועדפים שלנו</h3>${ids.length?`<div class="drow">${ids.map(id=>`<button class="chip" data-place="${id}">${ic('heart')}${esc(P[id].he)}</button>`).join('')}</div>`:'<p class="empty">עוד לא שמרתם מקומות. לוחצים על כרטיס ← "שמירה במועדפים".</p>'}</div>`)}
+function applyTheme(){if(S.theme)document.documentElement.dataset.theme=S.theme;$('themeBtn').innerHTML=ic(isDarkNow()?'sun':'moon')}
+function isDarkNow(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+
+/* ---------- ROUTER ---------- */
+const VIEWS=['home','plan','hotel','map','shop','taste','transport','info'];
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';
+ VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
+ document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({inline:'center',block:'nearest'})}else a.removeAttribute('aria-current')});
+ if(h==='map')renderMap();window.scrollTo(0,0)}
+
+function renderAll(){renderDays();renderProgress();renderShop();renderTaste();renderLists();renderExp();renderRates();if($('v-map').classList.contains('on'))renderMap()}
+
+function start(d){
+ if(d&&d.S)S=Object.assign(JSON.parse(JSON.stringify(DEF)),d.S);else load();
+ if(!S.pack)S.pack=PACK0.map(t=>({id:uid(),t,d:false}));
+ applyTheme();
+ $('todayBtn').innerHTML=ic('cal')+'מה בתוכנית היום?';$('fab').innerHTML=ic('home')+'חזרה למלון';$('shareBtn').innerHTML=ic('share');
+ $('favBtn').innerHTML=ic('heart')+'מועדפים';$('homeBtn').innerHTML=ic('home')+'למסך הבית';$('copyPlanBtn').innerHTML=ic('copy')+'גיבוי התוכנית';$('waBtn2').innerHTML=ic('share')+'שיתוף בוואטסאפ';
+ renderHotel();renderRoutes();renderFri();renderAll();renderClock();setInterval(renderClock,1000);route();
+ window.claude?.hot?.snapshot?.(()=>({S}));
+}
+
+/* ---------- EVENTS ---------- */
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-close],[data-place],[data-copy],[data-bolt],[data-vis],[data-fav],[data-done],[data-day],[data-tf],[data-mv],[data-mf],[data-lt],[data-del],[data-copyplan],[data-openday],[data-route]');
+ if(e.target===$('sheet')){closeSheet();return}
+ if(!t)return;const ds=t.dataset;
+ if('close' in ds){closeSheet();return}
+ if(ds.bolt){copy(P[ds.bolt].en+', '+P[ds.bolt].addr,'כתובת היעד הועתקה — הדביקו אותה ב-Bolt');return}
+ if(ds.copy){e.preventDefault();copy(P[ds.copy].addr,'הכתובת הועתקה');return}
+ if(ds.vis){S.vis[ds.vis]=!S.vis[ds.vis];save();openPlace(ds.vis);renderAll();toast(S.vis[ds.vis]?'סומן: ביקרנו כאן':'הסימון בוטל');return}
+ if(ds.fav){S.fav[ds.fav]=!S.fav[ds.fav];save();openPlace(ds.fav);renderAll();toast(S.fav[ds.fav]?'נשמר במועדפים':'הוסר מהמועדפים');return}
+ if(ds.place){e.preventDefault();openPlace(ds.place);return}
+ if(ds.done){S.done[ds.done]=!S.done[ds.done];save();const li=t.closest('li');li.classList.toggle('done');t.setAttribute('aria-pressed',!!S.done[ds.done]);renderProgress();if(!t.closest('#days'))renderDays();else{const n=ds.done.split('-')[0],q=dayPct(DAYS[n-1]),a=$('day'+n);a.querySelector('.pct').textContent=q.p+'%';a.querySelector('.dmeta p').textContent=`${q.c} מתוך ${q.n} בוצעו`}if(S.done[ds.done])toast('כל הכבוד! ✓');return}
+ if(ds.day){S.open[ds.day]=!S.open[ds.day];save();const a=$('day'+ds.day);a.classList.toggle('open');t.setAttribute('aria-expanded',!!S.open[ds.day]);return}
+ if(ds.tf){tf=ds.tf;renderTaste();return}
+ if(ds.mv){mv=ds.mv;renderMap();return}
+ if(ds.mf){mf=ds.mf;renderMap();return}
+ if(ds.lt){const a=S[ds.lt].find(x=>x.id===ds.id);if(a){a.d=!a.d;save();renderLists()}return}
+ if(ds.del){S[ds.del]=S[ds.del].filter(x=>x.id!==ds.id);save();ds.del==='exp'?renderExp():renderLists();return}
+ if('copyplan' in ds){copy(planText(),'התוכנית הועתקה — הדביקו באפליקציית הפתקים');return}
+ if(ds.openday){S.open[ds.openday]=true;save();closeSheet();renderDays();setTimeout(()=>$('day'+ds.openday)?.scrollIntoView({behavior:'smooth'}),80);return}
+ if('route' in ds){mv='center';mf='d2';closeSheet();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on'))closeSheet();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-place][tabindex]')){e.preventDefault();openPlace(e.target.dataset.place)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.note){S.notes[t.dataset.note]=t.value;save()}
+ if(t.id==='fxCZK')fx('CZK');if(t.id==='fxILS')fx('ILS');if(t.id==='fxEUR')fx('EUR');
+ if(t.id==='rEUR'||t.id==='rILS'){const v=parseFloat(t.value.replace(',','.'));if(v>0){S.rates[t.id==='rEUR'?'eur':'ils']=v;save();renderExp();fx('CZK');$('rateSrc').textContent='שער שהוזן ידנית. השער הרשמי מ-11.12.2026: 1€ = 24.495 CZK, 1₪ = 6.814 CZK.'}}});
+$('shopForm').addEventListener('submit',e=>{e.preventDefault();const v=$('shopIn').value.trim();if(!v)return;S.shop.push({id:uid(),t:v,d:false});$('shopIn').value='';save();renderLists()});
+$('packForm').addEventListener('submit',e=>{e.preventDefault();const v=$('packIn').value.trim();if(!v)return;S.pack.push({id:uid(),t:v,d:false});$('packIn').value='';save();renderLists()});
+$('expForm').addEventListener('submit',e=>{e.preventDefault();const a=parseFloat($('expA').value.replace(',','.'));const t=$('expD').value.trim()||'הוצאה';if(!(a>0)){toast('הזינו סכום');return}S.exp.push({id:uid(),t,a,c:$('expC').value});$('expA').value='';$('expD').value='';save();renderExp()});
+$('todayBtn').addEventListener('click',todaySheet);
+$('fab').addEventListener('click',hotelSheet);
+$('favBtn').addEventListener('click',favSheet);
+$('homeBtn').addEventListener('click',homeSheet);
+$('copyPlanBtn').addEventListener('click',()=>copy(planText(),'התוכנית הועתקה — הדביקו באפליקציית הפתקים'));
+$('shareBtn').href=wa();$('waBtn2').href=wa();
+$('themeBtn').addEventListener('click',()=>{S.theme=isDarkNow()?'light':'dark';save();applyTheme();if($('v-map').classList.contains('on'))renderMap()});
+
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
